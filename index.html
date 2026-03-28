@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Airbnb Market Associate – South Florida Growth Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Circular+Std:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rausch: #FF5A5F;
+    --rausch-dark: #D93B3F;
+    --rausch-light: #FFECEC;
+    --babu: #00A699;
+    --babu-light: #E0F5F4;
+    --arches: #FC642D;
+    --hof: #484848;
+    --foggy: #767676;
+    --white: #FFFFFF;
+    --off-white: #F7F7F7;
+    --border: #EBEBEB;
+    --dark: #222222;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #F7F7F7;
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--rausch);
+    color: white;
+    padding: 64px 56px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    right: 60px; bottom: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .cover-logo { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; gap: 20px; }
+  .cover-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; position: relative; z-index: 1; }
+  .cover-contact .name { font-size: 16px; font-weight: 800; color: white; letter-spacing: -0.2px; }
+  .cover-contact .detail { font-size: 13px; color: rgba(255,255,255,0.75); display: flex; align-items: center; gap: 5px; }
+  .cover-contact .detail a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .cover-contact .detail a:hover { color: white; }
+  .logo-icon { width: 40px; height: 40px; }
+  .logo-text { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: white; }
+  .cover-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .cover-sub {
+    font-size: 17px;
+    opacity: 0.88;
+    margin-bottom: 48px;
+    position: relative; z-index: 1;
+    font-weight: 400;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 32px;
+    position: relative; z-index: 1;
+  }
+  .cover-meta-item { font-size: 13px; opacity: 0.8; }
+  .cover-meta-item strong { display: block; font-size: 15px; opacity: 1; font-weight: 700; }
+
+  /* ── BODY ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 52px 0 24px;
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--rausch);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    color: var(--dark);
+  }
+  .section-divider {
+    height: 2px;
+    background: linear-gradient(to right, var(--rausch), transparent);
+    margin-bottom: 28px;
+    border-radius: 2px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--rausch-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── STAT PILLS ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-pill {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 20px 16px;
+    text-align: center;
+  }
+  .stat-pill .num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--rausch);
+    letter-spacing: -0.5px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-pill .label {
+    font-size: 12px;
+    color: var(--foggy);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  /* ── OPPORTUNITY BLOCKS ── */
+  .opp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .opp-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .opp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .opp-card.red::before { background: var(--rausch); }
+  .opp-card.teal::before { background: var(--babu); }
+  .opp-card.orange::before { background: var(--arches); }
+
+  .opp-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--dark);
+  }
+  .opp-card p {
+    font-size: 13px;
+    color: var(--foggy);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .opp-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .opp-tag.red { background: var(--rausch-light); color: var(--rausch-dark); }
+  .opp-tag.teal { background: var(--babu-light); color: #007A6F; }
+  .opp-tag.orange { background: #FFF1EB; color: #C14A1A; }
+
+  /* ── PHASE TIMELINE ── */
+  .phase-list { display: flex; flex-direction: column; gap: 0; }
+  .phase-item {
+    display: flex;
+    gap: 0;
+    position: relative;
+  }
+  .phase-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 56px;
+    flex-shrink: 0;
+  }
+  .phase-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .phase-dot.p1 { background: var(--rausch); }
+  .phase-dot.p2 { background: var(--arches); }
+  .phase-dot.p3 { background: var(--babu); }
+  .phase-line {
+    width: 2px;
+    flex: 1;
+    background: var(--border);
+    margin: 4px 0;
+  }
+  .phase-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+    flex: 1;
+    margin-left: 12px;
+  }
+  .phase-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .phase-title { font-size: 15px; font-weight: 700; color: var(--dark); }
+  .phase-weeks {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--foggy);
+    background: var(--off-white);
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+  .bullet-list { list-style: none; padding: 0; }
+  .bullet-list li {
+    font-size: 14px;
+    color: var(--foggy);
+    padding: 4px 0 4px 18px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px; top: 11px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--rausch);
+  }
+  .sub-list { margin-top: 4px; }
+  .sub-list li::before { background: var(--border); }
+  .sub-list li { color: #999; font-size: 13px; }
+
+  /* ── QUICK WINS ── */
+  .wins-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .win-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .win-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .win-card h4 { font-size: 14px; font-weight: 700; color: var(--dark); }
+  .win-card p { font-size: 13px; color: var(--foggy); line-height: 1.5; }
+
+  /* ── WHY ME ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .why-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .why-card.featured {
+    border-color: var(--rausch);
+    background: var(--rausch-light);
+  }
+  .why-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+  .why-card.featured h4 { color: var(--rausch-dark); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .skill-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--off-white);
+    border: 1px solid var(--border);
+    color: var(--hof);
+  }
+  .skill-tag.red {
+    background: var(--rausch-light);
+    border-color: #FFCBCC;
+    color: var(--rausch-dark);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--dark);
+    color: white;
+    padding: 40px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-left { font-size: 14px; opacity: 0.6; }
+  .footer-cta {
+    background: var(--rausch);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  @media (max-width: 660px) {
+    .cover { padding: 40px 28px 36px; }
+    .cover h1 { font-size: 28px; }
+    .stat-row, .opp-grid, .wins-grid, .why-grid { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 12px; }
+    .page { padding: 0 16px 60px; }
+    .footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-logo">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 5C20 5 8 16.5 8 23.5C8 28.747 13.373 33 20 33C26.627 33 32 28.747 32 23.5C32 16.5 20 5 20 5Z" fill="white" opacity="0.9"/>
+        <circle cx="20" cy="25" r="5" fill="#FF5A5F"/>
+      </svg>
+      <span class="logo-text">airbnb</span>
+    </div>
+    <div class="cover-contact">
+      <div class="name">Sebastian Fuentes</div>
+      <div class="detail">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Delray Beach, FL
+      </div>
+      <div class="detail">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:5617150895">561-715-0895</a>
+      </div>
+      <div class="detail">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <a href="mailto:sebastianfuentes01@gmail.com">sebastianfuentes01@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div class="cover-label">Market Associate Candidate Presentation</div>
+  <h1>South Florida<br>Growth Strategy</h1>
+  <p class="cover-sub">Delray Beach · Boca Raton · Fort Lauderdale</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Territory</strong>Southeast Florida</div>
+    <div class="cover-meta-item"><strong>Focus</strong>Host Retention & Optimization</div>
+    <div class="cover-meta-item"><strong>Timeline</strong>60-Day Plan</div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page">
+
+  <!-- 1. MARKET SNAPSHOT -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Market Snapshot & Opportunity</div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="stat-row">
+    <div class="stat-pill">
+      <div class="num">Year-round</div>
+      <div class="label">Travel Demand</div>
+    </div>
+    <div class="stat-pill">
+      <div class="num">Global</div>
+      <div class="label">International Visitors</div>
+    </div>
+    <div class="stat-pill">
+      <div class="num">High</div>
+      <div class="label">Seasonal Compression</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="icon">📍</div>
+      Why South Florida?
+    </div>
+    <p style="color: var(--foggy); font-size: 14px; line-height: 1.7;">South Florida is one of Airbnb's strongest and most competitive markets — fueled by year-round travel demand, international visitors, and significant weekend and seasonal spikes driven by events, holidays, and weather migration. However, the real opportunity isn't just supply growth. It's <strong style="color: var(--dark);">performance optimization</strong> of existing inventory.</p>
+    <div style="margin-top: 16px; padding: 16px 20px; background: var(--off-white); border-radius: 10px; border-left: 3px solid var(--rausch);">
+      <p style="font-size: 14px; color: var(--hof); font-weight: 600;">Key Observation</p>
+      <p style="font-size: 13px; color: var(--foggy); margin-top: 4px;">A significant percentage of listings are under-optimized in visual presentation, pricing strategy, and conversion quality — leaving real money on the table for hosts and Airbnb alike.</p>
+    </div>
+  </div>
+
+  <!-- 2. CORE OPPORTUNITIES -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Core Opportunity Areas</div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="opp-grid">
+    <div class="opp-card red">
+      <h3>Listing Quality & Conversion</h3>
+      <p>Many hosts are leaving revenue on the table due to low-quality photos, weak descriptions, and poor space presentation.</p>
+      <ul class="bullet-list">
+        <li>Poor photography</li>
+        <li>Weak listing copy</li>
+        <li>Missing trust signals</li>
+      </ul>
+      <div style="margin-top: 14px;"><span class="opp-tag red">Conversion Gap</span></div>
+    </div>
+    <div class="opp-card teal">
+      <h3>Pricing & Revenue Management</h3>
+      <p>Hosts often price too low out of fear of vacancy and fail to capture demand spikes from events and peak seasons.</p>
+      <ul class="bullet-list">
+        <li>No dynamic pricing</li>
+        <li>Ignoring local events</li>
+        <li>Flat seasonal rates</li>
+      </ul>
+      <div style="margin-top: 14px;"><span class="opp-tag teal">Revenue Gap</span></div>
+    </div>
+    <div class="opp-card orange">
+      <h3>Host Education & Engagement</h3>
+      <p>There is a clear gap between what top-performing hosts do and what average hosts understand about the platform.</p>
+      <ul class="bullet-list">
+        <li>Platform underutilization</li>
+        <li>Limited host networking</li>
+        <li>No access to best practices</li>
+      </ul>
+      <div style="margin-top: 14px;"><span class="opp-tag orange">Knowledge Gap</span></div>
+    </div>
+  </div>
+
+  <!-- 3. 60-DAY PLAN -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Strategic Approach — First 60 Days</div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="phase-list">
+
+    <div class="phase-item">
+      <div class="phase-left">
+        <div class="phase-dot p1">1</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-title">Identify & Segment</span>
+          <span class="phase-weeks">Weeks 1–2</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Analyze listings in Delray Beach, Boca Raton, and Fort Lauderdale</li>
+          <li>Segment into high-potential / low-performance listings</li>
+          <li>Separate new hosts vs. experienced hosts for tailored outreach</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-left">
+        <div class="phase-dot p2">2</div>
+        <div class="phase-line"></div>
+      </div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-title">High-Impact Interventions</span>
+          <span class="phase-weeks">Weeks 3–6</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong style="color:var(--dark)">Listing Performance Audits</strong> — identify top improvement opportunities across photos, pricing, and copy
+            <ul class="bullet-list sub-list">
+              <li>Photo quality assessment</li>
+              <li>Description optimization review</li>
+              <li>Pricing benchmarking</li>
+            </ul>
+          </li>
+          <li><strong style="color:var(--dark)">Visual Upgrade Push</strong> — leverage real estate marketing &amp; Matterport background to guide hosts toward:
+            <ul class="bullet-list sub-list">
+              <li>Professional photography</li>
+              <li>Better space staging &amp; presentation</li>
+              <li>Immersive 3D tour options (future-forward)</li>
+            </ul>
+          </li>
+          <li><strong style="color:var(--dark)">Pricing Optimization Conversations</strong> — guide hosts on seasonal, event-based, and minimum stay strategies</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase-item">
+      <div class="phase-left">
+        <div class="phase-dot p3">3</div>
+      </div>
+      <div class="phase-content">
+        <div class="phase-header">
+          <span class="phase-title">Scale What Works</span>
+          <span class="phase-weeks">Weeks 6–8</span>
+        </div>
+        <ul class="bullet-list">
+          <li><strong style="color:var(--dark)">Host Workshops</strong> (virtual or local) on proven topics:
+            <ul class="bullet-list sub-list">
+              <li>"How to Increase Your Booking Rate Without Lowering Price"</li>
+              <li>"Top 5 Listing Mistakes That Cost You Money"</li>
+            </ul>
+          </li>
+          <li><strong style="color:var(--dark)">Repeatable Playbooks</strong> — simple, scalable frameworks:
+            <ul class="bullet-list sub-list">
+              <li>Photo checklist</li>
+              <li>Listing optimization checklist</li>
+              <li>Pricing best practices guide</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 4. QUICK WINS -->
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Measurable Quick Wins</div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="wins-grid">
+    <div class="win-card">
+      <div class="win-icon" style="background: var(--rausch-light);">📈</div>
+      <h4>Listing Lift</h4>
+      <p>Improve 10–20 underperforming listings with measurable gains in booking rate and revenue within 30 days.</p>
+    </div>
+    <div class="win-card">
+      <div class="win-icon" style="background: var(--babu-light);">🤝</div>
+      <h4>Host Retention</h4>
+      <p>Build strong relationships with top hosts to increase retention rates and encourage expansion of their portfolios.</p>
+    </div>
+    <div class="win-card">
+      <div class="win-icon" style="background: #FFF1EB;">🔁</div>
+      <h4>Pattern Replication</h4>
+      <p>Identify top-performing listing patterns in the market and create scalable frameworks to replicate success across the territory.</p>
+    </div>
+  </div>
+
+  <!-- 5. WHY ME -->
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">Why I'm Uniquely Positioned</div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="why-grid">
+    <div class="why-card featured">
+      <h4>14+ Years in Real Estate</h4>
+      <p style="font-size: 13px; color: var(--rausch-dark); line-height: 1.6;">Deep understanding of listing presentation, buyer psychology, and what drives faster decisions — all of which translate directly to guest conversion behavior on Airbnb.</p>
+      <div class="tag-row">
+        <span class="skill-tag red">Listing Optimization</span>
+        <span class="skill-tag red">Conversion Strategy</span>
+        <span class="skill-tag red">Visual Marketing</span>
+      </div>
+    </div>
+    <div class="why-card">
+      <h4>SaaS Sales at Matterport</h4>
+      <p style="font-size: 13px; color: var(--foggy); line-height: 1.6;">Experience selling 3D tour and photography technology to real estate professionals — a unique advantage when helping hosts elevate their visual presentation.</p>
+      <div class="tag-row">
+        <span class="skill-tag">3D Tours</span>
+        <span class="skill-tag">Pro Photography</span>
+        <span class="skill-tag">Tech Adoption</span>
+      </div>
+    </div>
+    <div class="why-card">
+      <h4>Proven Account Management</h4>
+      <p style="font-size: 13px; color: var(--foggy); line-height: 1.6;">Track record of managing books of business, driving growth through proactive outreach, and helping partners improve performance metrics that matter.</p>
+      <div class="tag-row">
+        <span class="skill-tag">CRM / Salesforce</span>
+        <span class="skill-tag">Partner Growth</span>
+        <span class="skill-tag">Retention</span>
+      </div>
+    </div>
+    <div class="why-card">
+      <h4>Local Market Knowledge</h4>
+      <p style="font-size: 13px; color: var(--foggy); line-height: 1.6;">Based in South Florida with intimate knowledge of the Delray Beach, Boca Raton, and Fort Lauderdale markets — seasonal patterns, events, and competitive dynamics.</p>
+      <div class="tag-row">
+        <span class="skill-tag">South Florida</span>
+        <span class="skill-tag">Event Pricing</span>
+        <span class="skill-tag">Local Networks</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRIDGE STATEMENT -->
+  <div style="margin-top: 40px; padding: 28px 32px; background: var(--dark); border-radius: 16px; color: white;">
+    <p style="font-size: 18px; font-weight: 800; line-height: 1.3; letter-spacing: -0.3px; margin-bottom: 10px;">The same skills that helped real estate agents sell faster and for more<br>now help Airbnb hosts earn more, convert better, and deliver exceptional guest experiences.</p>
+    <p style="font-size: 13px; opacity: 0.55; margin-top: 8px;">Real estate listing expertise → Airbnb host performance. The translation is direct.</p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <div style="font-size: 16px; font-weight: 700; margin-bottom: 4px;">Ready to contribute from Day 1.</div>
+    <div class="footer-left">Sebastian Fuentes — Market Associate Candidate · South Florida</div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a class="footer-cta" href="tel:5617150895" style="background:white;color:var(--dark);display:flex;align-items:center;gap:8px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.38 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call Me
+    </a>
+    <a class="footer-cta" href="mailto:sebastianfuentes01@gmail.com" style="display:flex;align-items:center;gap:8px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email Me
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
